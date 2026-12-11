@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+# survey answers, the historical shooter database and the code that reads them
+private/
+# large or generated, but keep each folder's README
+weights/*
+!weights/README.md
+results/*
+!results/README.md
