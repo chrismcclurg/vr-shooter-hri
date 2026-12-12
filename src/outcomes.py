@@ -1,8 +1,8 @@
-"""The five behavioural outcomes of each run (dissertation 5.3.2), from data/runs/."""
+"""The five behavioural outcomes of each run (dissertation 5.3.2), from vr-shooter-data."""
 import numpy as np
 import pandas as pd
 
-from settings import CFG, CONDITIONS, ROOT
+from settings import CFG, CONDITIONS, DATA, FOLDERS
 
 OUTCOMES = {"v": "victims", "s": "shots at people", "d": "distance (m)",
             "g": "gaze at robot (%)", "sr": "shots at robot (%)"}
@@ -11,7 +11,7 @@ OUTCOMES = {"v": "victims", "s": "shots at people", "d": "distance (m)",
 def run_outcomes(folder):
     shooter = pd.read_csv(folder / "shooter.csv")
     people = pd.read_csv(folder / "npcs.csv")
-    xy = shooter[["x", "y"]].to_numpy()
+    xy = shooter[["x_smooth", "y_smooth"]].to_numpy()   # moving average
     last = shooter.iloc[-1]
     last_step = people[people["step"] == shooter["step"].iloc[-1]]
     return {
@@ -26,5 +26,5 @@ def run_outcomes(folder):
 def table():
     """One row per run: condition, run and the outcomes."""
     rows = [{"condition": c, "run": f.name, **run_outcomes(f)}
-            for c in CONDITIONS for f in sorted((ROOT / "data" / "runs" / c).glob("P*"))]
+            for c in CONDITIONS for f in sorted((DATA / "trajectories" / FOLDERS[c]).glob("P*"))]
     return pd.DataFrame(rows)

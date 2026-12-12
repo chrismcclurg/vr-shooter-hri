@@ -11,7 +11,7 @@ import torch
 from torch import nn
 
 from logs import to_map
-from settings import CFG, ROOT
+from settings import CFG, DATA, ROOT
 
 CELL, CROP, POLAR, POLAR_RADIUS = 3.0, 21, 20, 100.0
 HORIZONS = (10, 20, 40)                     # time steps: 5, 10, 20 s
@@ -65,14 +65,14 @@ def floor_of(height):
 
 def load_walls():
     """(2, H, W) uint8, one wall grid per floor."""
-    return np.stack([(pd.read_csv(ROOT / "data" / "maps" / f"map{i}.csv", header=None)
+    return np.stack([(pd.read_csv(DATA / "maps" / "columbine" / f"map{i}.csv", header=None)
                       .fillna(0).to_numpy().astype(int) == 1).astype(np.uint8) for i in (1, 2)])
 
 
 def load_doors():
     """{'open': (n, 3), 'closed': (n, 3)} door positions in map coordinates, in the order Unity
     reports them."""
-    table = pd.read_csv(ROOT / "data" / "maps" / "doors.csv")
+    table = pd.read_csv(DATA / "maps" / "columbine" / "doors.csv")
     return {kind: np.column_stack(to_map(t.x.to_numpy(), t.y.to_numpy(), t.z.to_numpy()))
             for kind, t in table.groupby("kind", sort=False)}
 

@@ -18,6 +18,20 @@ pip install --group all --extra-index-url https://download.pytorch.org/whl/cu121
 Dependencies are listed in `pyproject.toml`. The server and the analysis run on a CPU, so
 `--extra-index-url` can be left off on a machine without an NVIDIA GPU.
 
+## Data
+
+The data is in [vr-shooter-data](https://github.com/chrismcclurg/vr-shooter-data). Clone it next to
+this repository:
+
+```bash
+git clone https://github.com/chrismcclurg/vr-shooter-data ../vr-shooter-data
+```
+
+To keep it somewhere else, set `VR_SHOOTER_DATA` to its `data/` folder.
+
+The analysis reads the `2024_no-robot` (condition `NR`) and `2024_robot-*` trajectories, and measures
+distance on the moving-average positions. The server reads the Columbine maps.
+
 ## Running
 
 With the environment activated:
@@ -60,7 +74,6 @@ cross-validation folds). It should not be taken as the code participants experie
 |---|---|
 | `src/` | the code: one flat set of modules |
 | `config/` | conditions, settings and the published values |
-| `data/` | the 150 study runs and the school map |
 | `weights/` | RO-LSTM weights for the server (not in git) |
 | `results/` | analysis output (not in git) |
 | `tests/` | tests |

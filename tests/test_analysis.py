@@ -5,7 +5,7 @@ import pytest
 
 from analyze import hypotheses
 from outcomes import table
-from settings import CONDITIONS, ROOT
+from settings import CONDITIONS, DATA, FOLDERS, ROOT
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +29,8 @@ def test_matches_published_tables(runs):
 
 
 def test_data_has_no_dates_or_names():
-    for path in (ROOT / "data" / "runs").glob("*/P00/*.csv"):
+    paths = [p for c in CONDITIONS for p in (DATA / "trajectories" / FOLDERS[c]).glob("P00/*.csv")]
+    assert paths
+    for path in paths:
         header = path.open().readline().strip().split(",")
         assert not {"date", "time", "name", "participant"} & set(header), path
