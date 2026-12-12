@@ -39,6 +39,7 @@ With the environment activated:
 ```bash
 bash scripts/run.sh                      # tests, behavioural results and figures
 python src/server.py                     # live prediction for the Unity simulation
+ruff check                               # lint (rules in pyproject.toml)
 ```
 
 ## Results
